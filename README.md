@@ -7,3 +7,5 @@ See [integration](docs/integration.md), [API](docs/api.md) and [desktop example]
     meson test -C build --print-errorlogs
 
 Add -Dexample=true with SDL3 development files and desktop OpenGL to build desktop.
+
+The optional desktop.hpp entry point runs a complete single-window application. Keep the low-level session path for multiple windows or native graphics.
