@@ -1,0 +1,3 @@
+option('tests', type : 'feature', value : 'auto')
+option('imgui', type : 'feature', value : 'disabled')
+option('example', type : 'boolean', value : false)
