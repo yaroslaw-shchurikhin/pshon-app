@@ -1,4 +1,4 @@
-project('imgui', 'cpp', version : '1.92.8', default_options : ['warning_level=0'])
+project('imgui', 'cpp', meson_version : '>=1.3', version : '1.92.8', default_options : ['warning_level=0'])
 sources = ['imgui.cpp', 'imgui_draw.cpp', 'imgui_tables.cpp', 'imgui_widgets.cpp']
 deps = []
 if get_option('example')
