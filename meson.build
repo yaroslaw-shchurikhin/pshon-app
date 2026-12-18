@@ -14,7 +14,21 @@ if get_option('example')
 endif
 if not get_option('tests').disable_auto_if(meson.is_subproject()).disabled()
   dt = dependency('doctest', fallback : ['doctest', 'doctest_dep'])
-  test('pump', executable('pump_tests', 'tests/pump.cpp', dependencies : [dt, pshon_app_dep, dependency('threads')]))
+  thread_args = []
+  if host_machine.system() == 'darwin'
+    cpp = meson.get_compiler('cpp')
+    probe = '''#include <thread>
+  #include <stop_token>
+  int main() { std::jthread worker([](std::stop_token) {}); }'''
+    if not cpp.links(probe, args: ['-std=c++20'], name: 'C++20 cancellation')
+      if not cpp.links(probe, args: ['-std=c++20', '-fexperimental-library'], name: 'libc++ experimental cancellation')
+        error('C++20 jthread and stop_token support is required')
+      endif
+      thread_args = ['-fexperimental-library']
+    endif
+  endif
+  test('pump', executable('pump_tests', 'tests/pump.cpp', cpp_args: thread_args, link_args: thread_args,
+    dependencies : [dt, pshon_app_dep, dependency('threads')]))
   if with_ui
     test('session', executable('session_tests', 'tests/session.cpp', dependencies : [dt, pshon_app_imgui_dep]))
   endif
